@@ -1,0 +1,86 @@
+index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JARVIS AI</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #07111f;
+  color: white;
+  text-align: center;
+  padding: 35px 15px;
+}
+main {
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 25px;
+  background: #10243a;
+  border-radius: 18px;
+}
+h1 { color: #42d9ff; }
+p { color: #c4d7e8; }
+input {
+  width: 90%;
+  padding: 14px;
+  border-radius: 8px;
+  border: 0;
+  margin: 10px 0;
+}
+button {
+  padding: 12px 18px;
+  margin: 6px;
+  border: 0;
+  border-radius: 8px;
+  background: #08a9d5;
+  color: white;
+  cursor: pointer;
+}
+#reply {
+  margin-top: 20px;
+  padding: 15px;
+  background: #071a2c;
+  border-radius: 10px;
+  min-height: 40px;
+}
+</style>
+</head>
+<body>
+<main>
+<h1>JARVIS AI</h1>
+<p>Your personal assistant is ready.</p>
+<p>Ask JARVIS something:</p>
+<input id="question" placeholder="Type your message here">
+<br>
+<button onclick="askJarvis()">Send</button>
+<button onclick="speak()">Talk to JARVIS</button>
+<div id="reply">Hello! I am JARVIS. How can I help you?</div>
+</main>
+<script>
+function askJarvis() {
+  const q = document.getElementById("question").value;
+  document.getElementById("reply").textContent =
+    q ? "You said: " + q + ". My AI connection is coming next!" :
+    "Please type a message.";
+}
+function speak() {
+  if (!("webkitSpeechRecognition" in window)) {
+    document.getElementById("reply").textContent =
+      "Voice input may not be supported in this browser.";
+    return;
+  }
+  const recognition = new webkitSpeechRecognition();
+  recognition.lang = "en-US";
+  recognition.onresult = function(event) {
+    document.getElementById("question").value =
+      event.results[0][0].transcript;
+    askJarvis();
+  };
+  recognition.start();
+}
+</script>
+</body>
+</html>
